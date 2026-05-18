@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor</title>
+    <style>
+        /* Configurações do Fundo Rosa */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            color: #333;
+            text-align: center;
+        }
+
+        /* Container Principal */
+        .container {
+            background-color: rgba(255, 255, 255, 0.75);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            max-width: 80%;
+        }
+
+        /* Título Fofo Pedido */
+        h1 {
+            color: #ff0000; /* Vermelho */
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: #d63384;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        /* Botão de Música */
+        .btn-musica {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-musica:hover {
+            background-color: #ff1a43;
+            transform: scale(1.05);
+        }
+
+        /* Corações Flutuantes (Animação) */
+        .coracao {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: flutuar 6s linear infinite;
+            bottom: -50px;
+            opacity: 0;
+        }
+
+        @keyframes flutuar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Título com o texto que você pediu -->
+        <h1>Wesley te ama muito Geovanna ❤️</h1>
+        <p class="subtitulo">"Pro nosso futuro eu já fiz planos..."</p>
+        
+        <!-- Botão para tocar a música -->
+        <button class="btn-musica" onclick="tocarMusica()">Clique aqui para ouvir nossa música 🎵</button>
+    </div>
+
+    <!-- Player de Áudio Escondido (Usando o áudio oficial do YouTube) -->
+    <!-- Nota: Você também pode trocar o link por um arquivo .mp3 direto se preferir -->
+    <iframe id="player-musica" width="0" height="0" src="https://www.youtube.com/embed/g8fW-iO9lG0?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+
+    <script>
+        // Função para dar play na música do BK
+        function tocarMusica() {
+            var iframe = document.getElementById("player-musica");
+            // Envia o comando de play para o iframe do YouTube
+            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+            
+            // Muda o texto do botão para mostrar que está tocando
+            document.querySelector('.btn-musica').innerText = "Tocando 'Planos' - BK 🎧";
+        }
+
+        // Função para gerar os corações rosa/vermelhos na tela
+        function criarCoracoes() {
+            const simbolos = ['❤️', '💖', '💝', '💕'];
+            const coracao = document.createElement('div');
+            coracao.classList.add('coracao');
+            
+            // Escolhe um coração aleatório e uma posição horizontal aleatória
+            coracao.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+            coracao.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamanho aleatório para dar profundidade
+            const tamanho = Math.random() * 20 + 15;
+            coracao.style.fontSize = tamanho + 'px';
+            
+            // Tempo de subida aleatório
+            coracao.style.animationDuration = Math.random() * 3 + 4 + 's';
+            
+            document.body.appendChild(coracao);
+            
+            // Remove o coração depois que a animação termina para não travar o site
+            setTimeout(() => {
+                
+coracao.remove();
+            }, 6000);
+        }
+
+        // Cria corações continuamente
+        setInterval(criarCoracoes, 300);
+    </script>
+
+</body>
+</html>
